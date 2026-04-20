@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup | Z-Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --zomato-red: #ef4f5f;
+            --text-main: #1c1c1c;
+            --text-gray: #696969;
+            --bg-light: #f8f8f8;
+            --border-color: #cfcfcf;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Back Button */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--text-gray);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+
+        .back-home:hover {
+            color: var(--zomato-red);
+        }
+
+        /* Auth Container */
+        .auth-container {
+            background: #fff;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            margin-bottom: 24px;
+        }
+
+        .header h2 {
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        /* Form Logic */
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--zomato-red);
+        }
+
+        /* Terms and Checkbox */
+        .terms {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .terms input {
+            width: auto;
+            margin-top: 3px;
+        }
+
+        /* Action Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--zomato-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e03f4f;
+        }
+
+        /* Switch Link */
+        .switch-text {
+            text-align: center;
+            font-size: 15px;
+            color: var(--text-gray);
+        }
+
+        .switch-text span {
+            color: var(--zomato-red);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="frontend.html" class="back-home">← Back to Home</a>
+
+    <div class="auth-container">
+        
+        <div id="login-form" class="auth-form active">
+            <div class="header">
+                <h2>Login</h2>
+            </div>
+            <div class="input-group">
+                <input type="text" placeholder="Email or Phone" id="login-id">
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="Password" id="login-pass">
+            </div>
+            <button class="btn-primary" onclick="handleAuth('login')">Send OTP / Login</button>
+            <p class="switch-text">New to Zomato? <span onclick="toggleForm('signup')">Create account</span></p>
+        </div>
+
+        <div id="signup-form" class="auth-form">
+            <div class="header">
+                <h2>Signup</h2>
+            </div>
+            <div class="input-group">
+                <input type="text" placeholder="Full Name" id="reg-name">
+            </div>
+            <div class="input-group">
+                <input type="email" placeholder="Email" id="reg-email">
+            </div>
+            <div class="terms">
+                <input type="checkbox" id="terms-check">
+                <label for="terms-check">I agree to Zomato's Terms of Service, Privacy Policy and Content Policies</label>
+            </div>
+            <button class="btn-primary" onclick="handleAuth('signup')">Create account</button>
+            <p class="switch-text">Already have an account? <span onclick="toggleForm('login')">Log in</span></p>
+        </div>
+
+    </div>
+
+    <script>
+        // Toggle between Login and Signup
+        function toggleForm(type) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+
+            if (type === 'signup') {
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+            } else {
+                signupForm.classList.remove('active');
+                loginForm.classList.add('active');
+            }
+        }
+
+        // Basic validation/simulation
+        function handleAuth(type) {
+            if (type === 'login') {
+                const user = document.getElementById('login-id').value;
+                if (!user) {
+                    alert("Please enter your credentials");
+                    return;
+                }
+                alert("Login successful! Redirecting...");
+                window.location.href = "frontend.html";
+            } else {
+                const name = document.getElementById('reg-name').value;
+                const check = document.getElementById('terms-check').checked;
+                
+                if (!name) {
+                    alert("Please enter your name");
+                    return;
+                }
+                if (!check) {
+                    alert("Please agree to the terms");
+                    return;
+                }
+                alert("Account created! Please log in.");
+                toggleForm('login');
+            }
+        }
+    </script>
+</body>
+</html>

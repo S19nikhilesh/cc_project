@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zomato</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="head">
+            <div class="first_head">
+                <div class="brand box"><h1>zomato</h1></div>
+                <div class="search box"><input type="text"  placeholder=" &#128269; Search for restaurant ,cuisine or a dish" class="searching"></div>
+                
+                <div class="log box">
+                    <a href="auth.html"><button>Log in</button></a>
+                </div>
+            
+
+            </div>
+            <div class="second_head">
+                <div class="dining box">
+                    <div class="dining_img  box"><img class="photo" src="images/30fa0a844f3ba82073e5f78c65c18b371616149662.avif" alt=""></div>
+                    <div class="dining_head box"><p>Dining Out</p></div>
+                </div>
+                <div class="delivery box ">
+                    <div class="delivery_img box"><img class="photo" src="images/246bbd71fbba420d5996452be3024d351616150055.webp" alt=""></div>
+                    <div class="delivery_head box"><p>Delivery</p></div>
+                </div>
+                <div class="nightlife box ">
+                    <div class="nightlife_img  box"><img class="photo" src="images/01040767e4943c398e38e3592bb1ba8a1616150142.webp" alt=""></div>
+                    <div class="nightlife_head box"><p>Nightlife</p></div>
+                </div>
+            </div>
+            <div class="collections">
+               <div class="collections_head">
+                <p> Collections</p> 
+                </div>
+                <div class="collections_sub_head">
+                    <p>Explore curated lists of top restaurants, cafes, pubs, and bars in Ludhiana, based on trends
+                    </p>
+                </div>
+            <div class="acess_cards">
+                <div class="collections_card  ">
+                    <img src="images/food1.avif" class="collections_card_img" alt="">
+                    <div class="collections_card_content">
+                      <div class="collections_card_text"><p>North Indian Delicacies</p></div>  
+                      <div class="collections_card_text_places"><p>13 Places &#9656;</p></div>
+                    </div>
+                </div>
+                <div class="collections_card  ">
+                    <img src="images/zm2.avif" class="collections_card_img" alt="">
+                    <div class="collections_card_content">
+                      <div class="collections_card_text"><p>Great Cafes</p></div>  
+                      <div class="collections_card_text_places"><p>9 Places &#9656;</p></div>
+                    </div>
+                </div>
+                <div class="collections_card  ">
+                    <img src="images/zm3.avif" class="collections_card_img" alt="">
+                    <div class="collections_card_content">
+                      <div class="collections_card_text"><p>Best Bar and Pubs</p></div>  
+                      <div class="collections_card_text_places"><p>15 Places &#9656; </p></div>
+                    </div>
+                </div>
+                <div class="collections_card  ">
+                    <img src="images/zm4.avif" class="collections_card_img" alt="">
+                    <div class="collections_card_content">
+                      <div class="collections_card_text"><p>Brews and Vibes</p></div>  
+                      <div class="collections_card_text_places"><p>7 Places &#9656;</p></div>
+                    </div>
+                </div>
+            </div>
+            
+               </div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="filter_group">
+            <button class="filter_btn" id="Filters">Filters</button>
+            <button class="filter_btn" id="Rating_45">Rating 4.5+</button>
+            <button class="filter_btn" id="Alcohol">Serves Alcohol</button>
+            </div>
+
+       <div class="virtual">
+        <div id="filterPopup" class="hidden">
+            <h3>Choose Filter</h3>
+        
+            <div class="filterOption">
+                <input type="radio" id="sortbyrating" name="filteroption" value="rating">
+                <label for="sortbyrating">Sort By Rating</label>
+            </div>
+        
+            <div class="filterOption">
+                <input type="radio" id="pricehigh" name="filteroption" value="pricehigh">
+                <label for="pricehigh">Price: High to Low</label>
+            </div>
+        
+            <div class="filterOption">
+                <input type="radio" id="pricelow" name="filteroption" value="pricelow">
+                <label for="pricelow">Price: Low to High</label>
+            </div>
+        
+            <div class="filterOption">
+                <input type="radio" id="sortbydistance" name="filteroption" value="distance">
+                <label for="sortbydistance">Sort By Distance</label>
+            </div>
+        
+            <div class="filterButtons">
+                <button id="applyBtn">Apply</button>
+                <button id="closeBtn">Close</button>
+            </div>
+        </div>
+       </div>
+        
+        
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
